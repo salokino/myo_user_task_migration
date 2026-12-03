@@ -1,3 +1,12 @@
+# zed
+.zed
+
+# macos
+.DS_Store
+
+# agentic workflow
+skills/
+
 .vscode
 __pycache__
 logs/

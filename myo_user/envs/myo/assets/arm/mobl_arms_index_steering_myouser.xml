@@ -1,0 +1,88 @@
+<mujoco model="MoBL Arms Index Model for One-Hand Steering Tasks">
+    <!-- include tag loads the parts of the arm, doesn't put it into scene -->
+    <include file="../../../../simhive/uitb_sim/assets/mobl_arms_index_assets.xml" />
+    <compiler meshdir='../../../../simhive/uitb_sim/'
+        texturedir='../../../../simhive/uitb_sim/' />
+
+    <!-- TODO: add asset for nicer looking steering wheel -->
+
+    <worldbody>
+        <!-- ~~~~~ Arm Body ~~~~~ -->
+        <!-- pos 0 0 1 -> height of 1m -->
+        <body name="full_body" pos="0 0 1">
+            <include file="../../../../simhive/uitb_sim/assets/mobl_arms_index_body.xml" />
+        </body>
+
+        <!-- ~~~~~ Steering Wheel Body ~~~~~ -->
+        <body name="steering_wheel_base" pos="0.40 0 0.75" euler="0 0.35 0">
+            <body name="steering_wheel" pos="0 0 0">
+                <joint name="steering_wheel_hinge" type="hinge" axis="1 0 0"
+                    limited="true" range="-3.14 3.14" damping="0.2" stiffness="0.01" armature="0.01" />
+
+                <!-- ~~~~ HUB ~~~~ -->
+                <geom name="hub" type="cylinder" size="0.04 0.02" rgba="0 0 .9 1" euler="0 1.5708 0" />
+
+                <!-- ~~~~ SPOKES ~~~~ -->
+                <geom name="spoke-right" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0 0  0 -0.16 0" size="0.01" />
+                <geom name="spoke-left" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0 0  0 0.16 0" size="0.01" />
+                <geom name="spoke-down" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0 0  0 0 -0.16" size="0.01" />
+
+                <!-- ~~~~ RING (16 segments) ~~~~ -->
+                <geom name="ring-segment-1" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.1600 0.0000  0 0.1478 0.0612" size="0.015" />
+                <geom name="ring-segment-2" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.1478 0.0612  0 0.1131 0.1131" size="0.015" />
+                <geom name="ring-segment-3" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.1131 0.1131  0 0.0612 0.1478" size="0.015" />
+                <geom name="ring-segment-4" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.0612 0.1478  0 0.0000 0.1600" size="0.015" />
+                <geom name="ring-segment-5" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.0000 0.1600  0 -0.0612 0.1478" size="0.015" />
+                <geom name="ring-segment-6" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.0612 0.1478  0 -0.1131 0.1131" size="0.015" />
+                <geom name="ring-segment-7" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.1131 0.1131  0 -0.1478 0.0612" size="0.015" />
+                <geom name="ring-segment-8" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.1478 0.0612  0 -0.1600 0.0000" size="0.015" />
+                <geom name="ring-segment-9" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.1600 0.0000  0 -0.1478 -0.0612" size="0.015" />
+                <geom name="ring-segment-10" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.1478 -0.0612  0 -0.1131 -0.1131" size="0.015" />
+                <geom name="ring-segment-11" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.1131 -0.1131  0 -0.0612 -0.1478" size="0.015" />
+                <geom name="ring-segment-12" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 -0.0612 -0.1478  0 0.0000 -0.1600" size="0.015" />
+                <geom name="ring-segment-13" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.0000 -0.1600  0 0.0612 -0.1478" size="0.015" />
+                <geom name="ring-segment-14" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.0612 -0.1478  0 0.1131 -0.1131" size="0.015" />
+                <geom name="ring-segment-15" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.1131 -0.1131  0 0.1478 -0.0612" size="0.015" />
+                <geom name="ring-segment-16" type="capsule" rgba="0 0 .9 1"
+                    fromto="0 0.1478 -0.0612  0 0.1600 0.0000" size="0.015" />
+
+                <!-- ~~~~ Grip Point (~2 o'clock position) ~~~~ -->
+                <site name="wheel_grip" pos="0 -0.1131 0.1131" size="0.015" rgba="0 1 0 1" />
+            </body>
+        </body>
+
+        <light name="scene_light" directional="true" castshadow="false"
+            cutoff="4" exponent="20" diffuse="1 1 1" specular="0 0 0"
+            pos="0.5 0.5 3.0" />
+        <body name="fixed-eye" pos="0 0 1.2" quat="0.583833 0.399104 -0.399421 -0.583368">
+            <geom name="fixed-eye" quat="0.7106 0.25537 0.616985 0.221728"
+                type="mesh" rgba="1 1 1 0" mesh="eye" />
+            <camera name="fixed-eye" pos="0 0 0" fovy="120" />
+        </body>
+        <body name="side_camera" pos="0.25 -0.27 1.0" euler="1.5708 0 0">
+            <camera name="side_camera" pos="0 0 1.2" fovy="70" />
+        </body>
+        <body name="head_on_camera" pos="1.5 0.0 1.0" euler="1.5708 1.5708 0.0">
+            <camera name="head_on_camera" pos="0 0 12" fovy="10" />
+        </body>
+    </worldbody>
+
+</mujoco>
