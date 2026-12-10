@@ -136,6 +136,14 @@ class SteeringTaskComponent(myo.MyoComponent):
         return spec, model_names, init_joint_values
 
     def modify_env_cfg(self, cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
+        """
+        Modify the environment config in place.
+
+        Args:
+            cfg: Environment config to modify.
+            play: Whether the config is being prepared for train/play mode.
+        """
+
         spec, model_names, init_joint_values = self._create_model()
         entity_name = self.entity_name
 
